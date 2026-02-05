@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿Quieres ser mi San Valentín? 💘</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      max-width: 400px;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #e63946;
+      font-size: 2em;
+    }
+
+    p {
+      font-size: 1.1em;
+      color: #444;
+    }
+
+    button {
+      margin: 15px;
+      padding: 12px 25px;
+      font-size: 1em;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    #yes {
+      background-color: #e63946;
+      color: white;
+    }
+
+    #no {
+      background-color: #ccc;
+      color: #333;
+      position: relative;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* corazones */
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      animation: fall 5s linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PANTALLA 1 -->
+  <div class="card" id="card1">
+    <h1>💖 Hola puta 💖</h1>
+        <img src="https://media.tenor.com/PQgRpx6AmYwAAAAM/hello-kitty.gif" style="width:220px; margin-bottom:15px;">
+    
+    <p><strong>¿Quieres ser mi San Valentín?</strong> 💌</p>
+
+    <button id="yes">SI mi amor hermoso te amo</button>
+    <button id="no">No(eres puta)</button>
+  </div>
+
+  <!-- PANTALLA 2 -->
+  <div class="card hidden" id="card2">
+    <img src="https://art.pixilart.com/sr2c5bd25de25aws3.gif" style="width:220px; margin-bottom:15px;">
+
+    <h1>TE AMOOOO</h1>
+    <p>Sabia que dirias que si cochino te amo</p>
+    <p>💞 Feliz San Valentín 💞</p>
+
+    <button id="letterBtn">📩 Regalito sorpresa</button>
+  </div>
+
+  <!-- PANTALLA 3 -->
+  <div class="card hidden" id="card3">
+
+
+    <img src="https://usagif.com/wp-content/uploads/gify/hello-kitty-sticker-13.gif" style="width:220px; margin-bottom:15px;">
+
+    <h1>💌 Para el amor de mi vida 💌</h1>
+    <p>
+      Amorcito te amo mucho eres lo mejor que me ha pasado en la vida, cada dia te amo mas y mas <br></br> 
+      quiero amarte y cuidarte siempre y seguirte 
+      chiflando cada dia mas, me haces muy feliz, <br></br> 
+      te prometo que me voy a esforzar siempre 
+      para que nunca te falte nada de mi, te amo <br></br> 
+      te amo te amo mi amorrrr, ya no te puedes ir 
+      tu ya eres mio obsceno, te amooo.
+</p>
+  </div>
+
+  <!-- MUSICA -->
+
+  <script>
+    const yesBtn = document.getElementById('yes');
+    const noBtn = document.getElementById('no');
+    const letterBtn = document.getElementById('letterBtn');
+
+    yesBtn.addEventListener('click', () => {
+      document.getElementById('card1').classList.add('hidden');
+      document.getElementById('card2').classList.remove('hidden');
+      document.getElementById('music').play();
+      startHearts();
+    });
+
+    letterBtn.addEventListener('click', () => {
+      document.getElementById('card2').classList.add('hidden');
+      document.getElementById('card3').classList.remove('hidden');
+    });
+
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    let heartsInterval;
+
+    function startHearts() {
+      heartsInterval = setInterval(() => {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerText = '💖';
+        heart.style.left = Math.random() * 100 + 'vw';
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+      }, 300);
+    }
+  </script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
